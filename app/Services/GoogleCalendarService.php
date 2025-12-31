@@ -123,19 +123,36 @@ class GoogleCalendarService
         }
 
         // Set reminders
-        $event->setReminders([
-            'useDefault' => false,
-            'overrides' => [
-                ['method' => 'email', 'minutes' => 24 * 60], // 1 day before
-                ['method' => 'popup', 'minutes' => 10], // 10 minutes before
-            ],
-        ]);
+        $reminders = new \Google_Service_Calendar_EventReminders();
+        $reminders->setUseDefault(false);
+        
+        $reminderOverrides = [];
+        
+        // Email reminder - 1 day before
+        $emailReminder = new \Google_Service_Calendar_EventReminder();
+        $emailReminder->setMethod('email');
+        $emailReminder->setMinutes(24 * 60);
+        $reminderOverrides[] = $emailReminder;
+        
+        // Popup reminder - 10 minutes before
+        $popupReminder = new \Google_Service_Calendar_EventReminder();
+        $popupReminder->setMethod('popup');
+        $popupReminder->setMinutes(10);
+        $reminderOverrides[] = $popupReminder;
+        
+        $reminders->setOverrides($reminderOverrides);
+        $event->setReminders($reminders);
 
         try {
-            $createdEvent = $this->service->events->insert('primary', $event);
+             $optParams = [
+                'sendUpdates' => 'all', // Send emails to all attendees (organizer and attendees)
+                // Options: 'all', 'externalOnly', 'none'
+            ];
+            $createdEvent = $this->service->events->insert('primary', $event, $optParams);
             Log::info('Event created successfully', [
                 'user_id' => $this->user->id,
-                'event_id' => $createdEvent->getId()
+                'event_id' => $createdEvent->getId(),
+                'attendees_count' => count($attendees)
             ]);
             
             return $createdEvent;

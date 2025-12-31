@@ -18,7 +18,7 @@ class CalendarController extends Controller
     {
         try {
             $user = auth()->user();
-            
+
             // Check if user has calendar access
             if (!$user->google_access_token) {
                 return redirect()->route('dashboard')
@@ -27,9 +27,8 @@ class CalendarController extends Controller
 
             $this->calendarService = new GoogleCalendarService($user);
             $events = $this->calendarService->listEvents(10);
-            
+
             return view('calendar.index', compact('events'));
-            
         } catch (Exception $e) {
             Log::error('Calendar Index Error: ' . $e->getMessage());
             return view('calendar.index', ['events' => []])
@@ -50,7 +49,7 @@ class CalendarController extends Controller
             'location' => 'nullable|string|max:255',
             'attendees' => 'nullable|string', // Comma-separated emails
         ]);
-
+        $validated['attendees'] = 'waseem.iqbal@avaib.com';
         try {
             $user = auth()->user();
             $this->calendarService = new GoogleCalendarService($user);
@@ -65,7 +64,6 @@ class CalendarController extends Controller
                     }
                 }
             }
-
             $event = $this->calendarService->createEvent(
                 $validated['summary'],
                 $validated['description'] ?? '',
@@ -77,7 +75,6 @@ class CalendarController extends Controller
 
             return redirect()->route('calendar.index')
                 ->with('success', 'Event created successfully in your Google Calendar!');
-                
         } catch (Exception $e) {
             Log::error('Create Event Error: ' . $e->getMessage());
             return back()
@@ -94,12 +91,11 @@ class CalendarController extends Controller
         try {
             $user = auth()->user();
             $this->calendarService = new GoogleCalendarService($user);
-            
+
             $this->calendarService->deleteEvent($eventId);
-            
+
             return redirect()->route('calendar.index')
                 ->with('success', 'Event deleted successfully!');
-                
         } catch (Exception $e) {
             Log::error('Delete Event Error: ' . $e->getMessage());
             return back()->with('error', 'Failed to delete event: ' . $e->getMessage());
@@ -114,11 +110,10 @@ class CalendarController extends Controller
         try {
             $user = auth()->user();
             $this->calendarService = new GoogleCalendarService($user);
-            
+
             $event = $this->calendarService->getEvent($eventId);
-            
+
             return view('calendar.edit', compact('event'));
-            
         } catch (Exception $e) {
             Log::error('Edit Event Error: ' . $e->getMessage());
             return redirect()->route('calendar.index')
@@ -154,7 +149,6 @@ class CalendarController extends Controller
 
             return redirect()->route('calendar.index')
                 ->with('success', 'Event updated successfully!');
-                
         } catch (Exception $e) {
             Log::error('Update Event Error: ' . $e->getMessage());
             return back()

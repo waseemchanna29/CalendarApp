@@ -1,59 +1,287 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📅 Google Calendar Laravel Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern web application built with Laravel that seamlessly integrates with Google Calendar API, allowing users to manage their calendar events through a clean and intuitive interface.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-11.x-red?style=flat-square&logo=laravel)
+![PHP](https://img.shields.io/badge/PHP-8.2+-blue?style=flat-square&logo=php)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 🔐 **Google OAuth 2.0 Authentication** - Secure login with Google SSO
+- 📝 **Event Management** - Create, read, update, and delete calendar events
+- 🔄 **Real-time Sync** - All changes sync instantly with Google Calendar
+- 👥 **Event Attendees** - Add multiple attendees to events
+- 📍 **Location Support** - Add location details to events
+- ⏰ **Smart Reminders** - Automatic email and popup reminders
+- 🔔 **Token Auto-Refresh** - Seamless token management without user intervention
+- 📱 **Responsive Design** - Works perfectly on desktop and mobile devices
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Tech Stack
 
-## Learning Laravel
+### Backend
+- **Framework**: Laravel 11.x
+- **PHP Version**: 8.2+
+- **Authentication**: Laravel Socialite
+- **Google Integration**: Google API Client (google/apiclient)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Frontend
+- **CSS Framework**: Tailwind CSS
+- **Template Engine**: Blade
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### APIs & Services
+- Google Calendar API v3
+- Google OAuth 2.0
+- Google+ API
 
-## Laravel Sponsors
+### Database
+- MySQL / PostgreSQL / SQLite (configurable)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📋 Prerequisites
 
-### Premium Partners
+Before you begin, ensure you have the following installed:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP >= 8.2
+- Composer
+- Node.js & NPM (for asset compilation)
+- MySQL / PostgreSQL / SQLite
+- Google Cloud Console account
 
-## Contributing
+## 🚀 Installation
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone the Repository
 
-## Code of Conduct
+```bash
+git clone https://github.com/yourusername/google-calendar-app.git
+cd google-calendar-app
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Install Dependencies
 
-## Security Vulnerabilities
+```bash
+composer install
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Environment Setup
 
-## License
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Configure Database
+
+Edit `.env` file with your database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=calendar_app
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Google Cloud Console Setup
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project
+3. Enable the following APIs:
+   - Google Calendar API
+   - Google+ API
+4. Create OAuth 2.0 credentials:
+   - Application type: Web application
+   - Authorized redirect URIs: `http://localhost:8000/auth/google/callback`
+5. Copy Client ID and Client Secret
+
+### 6. Configure Google OAuth
+
+Add to your `.env` file:
+
+```env
+GOOGLE_CLIENT_ID=your_client_id_here
+GOOGLE_CLIENT_SECRET=your_client_secret_here
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+```
+
+### 7. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Start the Application
+
+```bash
+php artisan serve
+```
+
+Visit `http://localhost:8000` in your browser.
+
+## 🔧 Configuration
+
+### Google OAuth Scopes
+
+The application requests the following permissions:
+
+- `openid` - User identity
+- `profile` - Basic profile information
+- `email` - Email address
+- `https://www.googleapis.com/auth/calendar.events` - Calendar event management
+
+### Adding Test Users (Development)
+
+During development, your app is in "Testing" mode. Add test users:
+
+1. Go to Google Cloud Console
+2. Navigate to: **APIs & Services** → **OAuth consent screen**
+3. Scroll to **Test users** section
+4. Click **+ ADD USERS**
+5. Add Gmail addresses for testing
+6. Click **SAVE**
+
+## 📁 Project Structure
+
+```
+google-calendar-app/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── Auth/
+│   │       │   └── GoogleController.php
+│   │       └── CalendarController.php
+│   ├── Models/
+│   │   └── User.php
+│   └── Services/
+│       └── GoogleCalendarService.php
+├── resources/
+│   └── views/
+│       ├── auth/
+│       │   └── login.blade.php
+│       ├── calendar/
+│       │   └── index.blade.php
+│       ├── dashboard.blade.php
+│       └── welcome.blade.php
+├── routes/
+│   └── web.php
+└── database/
+    └── migrations/
+```
+
+## 🎯 Usage
+
+### Creating an Event
+
+1. Login with your Google account
+2. Navigate to the Calendar page
+3. Fill in the event details:
+   - Event title (required)
+   - Description
+   - Start date & time (required)
+   - End date & time (required)
+   - Location (optional)
+   - Attendees (optional, comma-separated emails)
+4. Click "Create Event"
+
+### Viewing Events
+
+All upcoming events are displayed on the calendar page, synced in real-time from your Google Calendar.
+
+### Editing Events
+
+Click on any event to edit its details and save changes.
+
+### Deleting Events
+
+Use the delete button on any event to remove it from your calendar.
+
+## 🔐 Security Features
+
+- ✅ OAuth 2.0 authentication
+- ✅ Secure token storage (encrypted in database)
+- ✅ Automatic token refresh
+- ✅ CSRF protection (Laravel built-in)
+- ✅ Input validation and sanitization
+- ✅ SQL injection protection (Eloquent ORM)
+
+## 🧪 Testing
+
+```bash
+# Run tests
+php artisan test
+
+# Run with coverage
+php artisan test --coverage
+```
+
+## 📝 API Endpoints
+
+### Authentication Routes
+
+- `GET /login` - Show login page
+- `GET /auth/google` - Redirect to Google OAuth
+- `GET /auth/google/callback` - Handle Google callback
+- `POST /logout` - Logout user
+
+### Calendar Routes (Protected)
+
+- `GET /calendar` - List all events
+- `POST /calendar/create` - Create new event
+- `GET /calendar/{eventId}/edit` - Show edit form
+- `PUT /calendar/{eventId}` - Update event
+- `DELETE /calendar/{eventId}` - Delete event
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a new branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 🐛 Known Issues
+
+- Refresh token may not be provided on first login (requires `prompt=consent`)
+- Google API rate limits apply (check Google's quota limits)
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 👨‍💻 Author
+
+Your Name
+- GitHub: [@yourusername](https://github.com/yourusername)
+- Email: your.email@example.com
+
+## 🙏 Acknowledgments
+
+- [Laravel](https://laravel.com/) - The PHP Framework
+- [Google Calendar API](https://developers.google.com/calendar) - Calendar integration
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [Laravel Socialite](https://laravel.com/docs/socialite) - OAuth authentication
+
+## 📚 Documentation
+
+For more detailed information, check out:
+
+- [Laravel Documentation](https://laravel.com/docs)
+- [Google Calendar API Documentation](https://developers.google.com/calendar/api/guides/overview)
+- [Laravel Socialite Documentation](https://laravel.com/docs/socialite)
+
+## 💬 Support
+
+If you have any questions or need help, please:
+
+1. Check the [Issues](https://github.com/yourusername/google-calendar-app/issues) page
+2. Create a new issue if your problem isn't already listed
+3. Provide detailed information about your problem
+
+---
+
+⭐ If you found this project helpful, please consider giving it a star!
+
+Made with ❤️ using Laravel
